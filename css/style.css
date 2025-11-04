@@ -1,0 +1,176 @@
+/* Reset minimal */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Variables de color y layout */
+:root {
+    --color-background: #FFF;
+    --color-text: #111;
+    --color-primary: #604CC3;
+    --color-secondary: #F5F5F5;
+    --color-tertiary: #FF6600;
+}
+
+/* Estilos generales */
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    line-height: 1.4;
+    color: var(--color-text);
+    background-color: var(--color-background);
+}
+
+/* --- SECCIÓN HEADER / NAV --- */
+#nav {
+    background-color: var(--color-secondary);
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+
+#btn-toggler {
+    background-color: var(--color-primary);
+}
+
+#btn-toggler span {
+    filter: invert(1);
+}
+
+#search-form {
+    width: 50%;
+}
+
+/* --- SECCIÓN CARRUSEL --- */
+#carouselExampleIndicators {
+    height: 50vh;
+    max-height: 450px;
+}
+
+.carousel-inner,
+.carousel-item {
+    height: 100%;
+}
+
+.carousel-item img {
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* --- SECCIÓN PRODUCTOS / CARDS --- */
+.card-img-top {
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+.products {
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+}
+
+.product-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+/* --- SECCIÓN FOOTER --- */
+footer {
+    text-align: center;
+    background-color: var(--color-primary);
+    color: var(--color-background);
+    padding: 1.5rem;
+}
+
+.btn-effect {
+    border: none;
+}
+
+/* Aplica el hover SÓLO a elementos con la clase .btn-hover-effect */
+.btn-effect:hover {
+    opacity: 0.8;
+}
+
+/* --- REGLAS NUEVAS (Unifican color de botones de acción) --- */
+.btn-agregar,
+.btn-accion {
+    background-color: var(--color-primary);
+    /* Color principal (violeta) */
+    color: var(--color-background);
+    /* Color de fondo (blanco) */
+    border: none;
+}
+
+/* Mantenemos el color al pasar el mouse (la opacidad la pone la regla global) */
+.btn-agregar:hover,
+.btn-accion:hover {
+    background-color: var(--color-primary);
+    color: var(--color-background);
+}
+
+.body-form {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    /* Asegura que el body ocupe al menos toda la altura de la pantalla */
+}
+
+.body-form main {
+    flex-grow: 1;
+    /* Hace que el <main> crezca y empuje el <footer> hacia abajo */
+}
+
+/* ----------------------------------
+    RESPONSIVE - TABLETS Y MÓVILES
+    ---------------------------------- */
+@media (max-width: 991.98px) {
+
+    #nav .container {
+        flex-wrap: wrap;
+        row-gap: 1rem;
+    }
+
+    #btn-toggler {
+        order: 1;
+    }
+
+    #logo {
+        order: 2;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .header-icons {
+        order: 3;
+    }
+
+    #search-form {
+        order: 4;
+        width: 100% !important;
+        margin: 0 !important;
+    }
+
+    #navbarMenu {
+        order: 5;
+        width: 100%;
+        border: 2px solid var(--color-primary);
+        border-radius: 8px;
+        padding: 1rem;
+        margin-top: 0.5rem;
+    }
+
+    .product-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ----------------------------------
+    RESPONSIVE - MÓVILES PEQUEÑOS
+    ---------------------------------- */
+@media (max-width: 575.98px) {
+    .card-placeholder {
+        min-height: 150px;
+    }
+}
